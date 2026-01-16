@@ -1,6 +1,7 @@
 const container = document.querySelector("#container");
 let gridSquare = document.createElement("div");
 let isValid = false;
+let squareOpacity = 0;
 
 function makeGrid() {
     container.innerHTML = "";
@@ -17,6 +18,7 @@ function makeGrid() {
             container.appendChild(gridSquare);
             gridSquare.textContent = " ";
             gridSquare.style.width = `calc(100% / ${numSquares})`
+            gridSquare.style.opacity = "0";
         }
         
     }
@@ -32,9 +34,13 @@ newGrid.addEventListener("click", makeGrid);
 const squares = document.querySelectorAll("div");
 container.addEventListener("mouseover", (e) => {
     if (e.target !== container) {
+        currOpacity = parseFloat(window.getComputedStyle(e.target).getPropertyValue("opacity"));
+        currOpacity += 0.1;
+        e.target.style.opacity = `${currOpacity}`
         e.target.style.backgroundColor = "black";
     }
 });
+
     // square.addEventListener("mouseleave", () => {
     //     square.style.backgroundColor = "white";
     // })
